@@ -1,0 +1,14 @@
+### Query OPA policy.allow with empty input '{}'
+POST http://localhost:8181/v1/compile/object/document/allow
+Content-Type: application/json
+Accept:  application/vnd.opa.ucast.all+json
+
+{
+    "user": {
+        "name" : "Joe Bloggs",
+        "roles": [
+            {"name": "document readers"}
+        ]
+    }
+}
+

@@ -1,0 +1,10 @@
+POST http://localhost:8181/v1/compile/filters/include
+Content-Type: application/json
+Accept:  application/vnd.opa.sql.sqlserver+json
+
+{
+  "input": {
+    "user": "dana",
+    "budget": "low"
+  }
+}

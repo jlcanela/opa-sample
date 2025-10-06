@@ -1,0 +1,14 @@
+{
+  "project_owners": [
+    {
+      "user_id": "01996653-a1ce-74fc-812a-e25c3e8d0fde",
+      "resource_id": "PRJ-607"
+    }
+  ],
+  "project_ui_owners": [
+    {
+      "user_id": "01996653-a1ce-74fc-812a-e25c3e8d0fde",
+      "resource_id": "PRJ-607-UI"
+    }
+  ]
+}

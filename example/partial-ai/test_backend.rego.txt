@@ -1,0 +1,48 @@
+package app.resource_access
+
+test_admin_can_create_template {
+    allow with input as {
+        "action": "create",
+        "resourceType": "App::Template",
+        "userId": "u1",
+        "roles": ["admin"]
+    }
+}
+
+test_project_manager_can_read_project {
+    allow with input as {
+        "action": "read",
+        "resourceType": "App::Project",
+        "userId": "u2",
+        "roles": ["project-manager"]
+    }
+}
+
+test_owner_can_read_specific_project {
+    allow with input as {
+        "action": "read",
+        "resourceType": "App::Project",
+        "resourceId": "PRJ-607",
+        "userId": "01996653-a1ce-74fc-812a-e25c3e8d0fde",
+        "roles": ["project-manager"]
+    }
+}
+
+test_non_owner_cannot_read_specific_project {
+    not allow with input as {
+        "action": "read",
+        "resourceType": "App::Project",
+        "resourceId": "PRJ-607",
+        "userId": "someone-else",
+        "roles": ["project-manager"]
+    }
+}
+
+test_non_admin_cannot_create_template {
+    not allow with input as {
+        "action": "create",
+        "resourceType": "App::Template",
+        "userId": "u3",
+        "roles": []
+    }
+}

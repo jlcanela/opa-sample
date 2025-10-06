@@ -1,0 +1,9 @@
+POST http://localhost:8181/v1/compile/filters/include
+Content-Type: application/json
+Accept: application/vnd.opa.sql.postgresql+json
+
+{
+  "input": {
+    "favorite": "pineapple"
+  }
+}

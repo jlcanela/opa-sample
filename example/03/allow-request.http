@@ -1,0 +1,18 @@
+POST http://localhost:8181/v1/compile
+Content-Type: application/json
+
+{
+  "query": "data.example.allow == true",
+  "input": {
+    "subject": {
+      "clearance_level": 4,
+      "name": "bob"
+    }
+  },
+  "options": {
+    "disableInlining": []
+  },
+  "unknowns": [
+    "data.reports"
+  ]
+}

@@ -1,0 +1,11 @@
+### Query OPA policy.allow with empty input '{}'
+POST http://localhost:8181/v1/compile/example/allow
+Content-Type: application/json
+Accept:  application/vnd.opa.sql.sqlserver+json
+
+{
+    "input": {
+        "method": "GET",
+        "path": ["posts", 1234]
+    }
+}

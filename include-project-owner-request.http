@@ -1,0 +1,15 @@
+POST http://localhost:8181/v1/compile/project/allow?metrics
+Content-Type: application/json
+Accept: application/vnd.opa.sql.sqlserver+json
+
+{
+  "input": {
+    "action" : "read",
+    "resourceType": "App::ProjectUI",
+    "user": {
+      "id": "john_id",
+      "roles": [ "developer" ]
+    }
+  },
+  "unknowns": [ "input.projects", "input.dummy" ]
+}

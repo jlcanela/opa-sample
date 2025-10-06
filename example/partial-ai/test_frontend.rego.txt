@@ -1,0 +1,39 @@
+package app.ui_access
+
+test_project_manager_can_read_project_ui {
+    allow with input as {
+        "action": "read",
+        "resourceType": "App::ProjectUI",
+        "userId": "u1",
+        "roles": ["project-manager"]
+    }
+}
+
+test_owner_can_read_specific_ui {
+    allow with input as {
+        "action": "read",
+        "resourceType": "App::ProjectUI",
+        "resourceId": "PRJ-607-UI",
+        "userId": "01996653-a1ce-74fc-812a-e25c3e8d0fde",
+        "roles": ["some-role"]
+    }
+}
+
+test_non_owner_cannot_read_specific_ui {
+    not allow with input as {
+        "action": "read",
+        "resourceType": "App::ProjectUI",
+        "resourceId": "PRJ-607-UI",
+        "userId": "someone-else",
+        "roles": ["project-manager"]
+    }
+}
+
+test_non_project_manager_cannot_read_project_ui {
+    not allow with input as {
+        "action": "read",
+        "resourceType": "App::ProjectUI",
+        "userId": "u2",
+        "roles": []
+    }
+}

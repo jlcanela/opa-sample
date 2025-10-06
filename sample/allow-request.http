@@ -1,0 +1,15 @@
+### Query OPA policy.allow with empty input '{}'
+POST http://localhost:8181/v1/data/policy/allow
+Content-Type: application/json
+
+{
+    "input": {
+        "user": {
+            "roles": [ "developer" ]
+        },
+        "request": {
+            "method": "GET",
+            "path": "/public/pictures"
+        }
+    }
+}

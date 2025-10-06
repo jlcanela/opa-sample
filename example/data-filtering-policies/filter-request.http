@@ -1,0 +1,16 @@
+### Query OPA policy.allow with empty input '{}'
+POST http://localhost:8181/v1/compile/filters/include
+Content-Type: application/json
+Accept: application/vnd.opa.ucast.minimal+json
+# Accept:  application/vnd.opa.sql.postgresql+json
+
+{
+    "input": {
+        "user": {
+            "name": "april",
+            "email": "april@corp.com",
+            "fav_colour": "yellow",
+            "budget": 10
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "input": {
+        "user": {
+            "name" : "Joe Bloggs",
+            "roles": [
+                {"name": "document readers"}
+            ]
+        }
+    }
+}
